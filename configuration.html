@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration LND - Scolapay</title>
+    <link rel="stylesheet" href="styles/configuration.css">
+</head>
+<body>
+
+<div class="page-container">
+    
+    <header class="page-header">
+        <div class="title-area">
+            <h1>⚙️ Configuration LND</h1>
+            <p class="subtitle">Gestion de la liaison avec le nœud Lightning Network (Polar / Regtest)</p>
+        </div>
+        <a href="/" class="btn-back">🏠 Retour Accueil</a>
+    </header>
+
+    <div class="status-grid">
+        <div class="card status-card">
+            <div class="status-indicator-group">
+                <span class="status-dot online"></span>
+                <div>
+                    <h3>État du Nœud</h3>
+                    <p class="status-text text-success">Connecté (En ligne)</p>
+                </div>
+            </div>
+            <span class="node-version">LND v0.17.4-beta</span>
+        </div>
+
+        <div class="card status-card">
+            <div>
+                <h3>Solde du Nœud</h3>
+                <p class="balance-value font-mono">2,540,000 <span class="unit">sats</span></p>
+            </div>
+            <span class="network-badge">Regtest</span>
+        </div>
+
+        <div class="card status-card">
+            <div>
+                <h3>Canaux Actifs</h3>
+                <p class="channels-value">3 <span class="sub-text">canaux ouverts</span></p>
+            </div>
+            <span class="lightning-icon">⚡</span>
+        </div>
+    </div>
+
+    <div class="card shadow-sm settings-box">
+        <div class="card-header">
+            <h2>Paramètres de connexion gRPC / REST</h2>
+        </div>
+        
+        <form id="lnd-config-form" class="config-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="node-host">Adresse d'hôte (Host IP)</label>
+                    <input type="text" id="node-host" value="127.0.0.1" placeholder="Ex: 127.0.0.1 ou localhost" required>
+                </div>
+                <div class="form-group">
+                    <label for="node-port">Port API (REST)</label>
+                    <input type="number" id="node-port" value="8080" placeholder="Ex: 8080 ou 10009" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="admin-macaroon">Admin Macaroon (Hexadécimal)</label>
+                <textarea id="admin-macaroon" rows="3" placeholder="Collez le contenu hexadécimal de votre admin.macaroon fourni par Polar" required>0201036c6e64024b030a1061646d696e...</textarea>
+                <small class="help-text">Ce jeton d'authentification permet à Django de signer les demandes de création de factures.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="tls-cert">Certificat TLS (Chemin ou texte PEM)</label>
+                <input type="text" id="tls-cert" value="/home/user/.polar/networks/1/volumes/lnd/alice/tls.cert" placeholder="Ex: /chemin/vers/votre/tls.cert">
+                <small class="help-text">Nécessaire pour sécuriser la communication HTTPS/gRPC locale avec le conteneur du nœud.</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="btn-test-connection" class="btn-secondary">🔄 Tester la connexion</button>
+                <button type="submit" id="btn-save-config" class="btn-primary">💾 Enregistrer la configuration</button>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<script src="scripts/configuration.js"></script>
+</body>
+</html>

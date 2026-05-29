@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factures & Paiements - Scolapay</title>
+    <link rel="stylesheet" href="styles/facture.css">
+</head>
+<body>
+
+<div class="page-container">
+    
+    <header class="page-header">
+        <div class="title-area">
+            <h1>📄 Factures & Paiements</h1>
+            <p class="subtitle">Génération de factures Lightning Network et suivi des encaissements</p>
+        </div>
+        <a href="/" class="btn-back">🏠 Retour Accueil</a>
+    </header>
+
+    <div class="top-grid">
+        
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h2>Créer une nouvelle facture</h2>
+            </div>
+            <form id="invoice-form" class="invoice-form">
+                <div class="form-group">
+                    <label for="student-matricule">Matricule de l'Élève</label>
+                    <input type="text" id="student-matricule" placeholder="Ex: MAT-9912" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="invoice-desc">Description des frais</label>
+                    <input type="text" id="invoice-desc" placeholder="Ex: Minerval - Juin 2026" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount-sats">Montant (en Satoshis)</label>
+                    <input type="number" id="amount-sats" placeholder="Ex: 25000" min="1" required>
+                </div>
+                
+                <button type="submit" id="btn-submit-invoice">⚡ Générer la facture Lightning</button>
+            </form>
+        </div>
+
+        <div class="card shadow-sm qr-display-card text-center">
+            <div class="card-header">
+                <h2>QR Code Généré</h2>
+            </div>
+            <div id="qr-response-container" class="qr-placeholder-wrapper">
+                
+                <div id="qr-empty-state">
+                    <span class="qr-icon-large">🔲</span>
+                    <p>Remplissez le formulaire à gauche pour générer un reçu sécurisé.</p>
+                </div>
+                
+                <div id="qr-active-state" class="hidden">
+                    <div id="qr-code-target"></div>
+                    
+                    <canvas id="stegano-canvas" style="display: none;"></canvas>
+
+                    <div class="payment-alert-box">
+                        <span class="spinner">⏳</span>
+                        <p>Facture en attente sur le réseau local <strong>Polar</strong>...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm list-section">
+        <div class="card-header flex-space">
+            <h2>Historique Global des Factures Scolaires</h2>
+            <span class="node-status-badge">Nœud Lightning : LND-01</span>
+        </div>
+        
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Élève (Matricule)</th>
+                        <th>Description</th>
+                        <th>Montant</th>
+                        <th>Statut LN</th>
+                        <th>Date de création</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-bold">MAT-9912</td>
+                        <td>Frais Scolaires 1er Trimestre</td>
+                        <td class="font-mono text-primary">50 000 sats</td>
+                        <td><span class="status-tag tag-success">Payé avec succès</span></td>
+                        <td class="text-muted">28/05/2026 10:30</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">MAT-4556</td>
+                        <td>Minerval Juin 2026</td>
+                        <td class="font-mono text-primary">12 500 sats</td>
+                        <td><span class="status-tag tag-warning">En attente</span></td>
+                        <td class="text-muted">28/05/2026 11:15</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="scripts/facture.js"></script>
+</body>
+</html>

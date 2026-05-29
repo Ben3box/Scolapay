@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Étudiants - Scolapay</title>
+    <link rel="stylesheet" href="styles/etudiant.css">
+</head>
+<body>
+
+<div class="page-container">
+    
+    <header class="page-header">
+        <div class="title-area">
+            <h1>👥 Gestion des Étudiants</h1>
+            <p class="subtitle">Inscrire de nouveaux élèves et gérer les dossiers scolaires</p>
+        </div>
+        <a href="/" class="btn-back">🏠 Retour Accueil</a>
+    </header>
+
+    <div class="main-grid">
+        
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h2>Inscrire un nouvel élève</h2>
+            </div>
+            <form id="student-form" class="student-form">
+                <div class="form-group">
+                    <label for="student-lastname">Nom</label>
+                    <input type="text" id="student-lastname" placeholder="Ex: Ndayishimiye" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-firstname">Prénom</label>
+                    <input type="text" id="student-firstname" placeholder="Ex: Thierry" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="student-class">Classe d'affectation</label>
+                    <select id="student-class" required>
+                        <option value="" disabled selected>Choisir une classe...</option>
+                        <option value="7ème Fondamentale">7ème Fondamentale</option>
+                        <option value="8ème Fondamentale">8ème Fondamentale</option>
+                        <option value="9ème Fondamentale">9ème Fondamentale</option>
+                        <option value="1ère Post-Fondamentale">1ère Post-Fondamentale</option>
+                        <option value="2ème Post-Fondamentale">2ème Post-Fondamentale</option>
+                        <option value="3ème GTE">3ème GTE</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-matricule-auto">Matricule (Généré automatiquement)</label>
+                    <input type="text" id="student-matricule-auto" placeholder="Sera généré par Django" disabled>
+                </div>
+                
+                <button type="submit" id="btn-save-student">💾 Enregistrer l'étudiant</button>
+            </form>
+        </div>
+
+        <div class="card shadow-sm table-card">
+            <div class="card-header flex-space">
+                <h2>Registre des Élèves</h2>
+                <span class="count-badge">Total : <span id="total-count">2</span></span>
+            </div>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Matricule</th>
+                            <th>Nom & Prénom</th>
+                            <th>Classe</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-table-body">
+    
+    <tr>
+        <td class="font-bold text-primary">MAT-2026-01</td>
+        <td>Nkurunziza Jean</td>
+        <td><span class="tag-classe">3ème GTE</span></td>
+        <td>
+            <a href="/factures/?matricule=MAT-2026-01" class="btn-table-action">📄 Facture</a>
+        </td>
+    </tr>
+
+    <tr>
+        <td class="font-bold text-primary">MAT-2026-02</td>
+        <td>Irakoze Alice</td>
+        <td><span class="tag-classe">7ème Fondamentale</span></td>
+        <td>
+            <a href="/factures/?matricule=MAT-2026-02" class="btn-table-action">📄 Facture</a>
+        </td>
+    </tr>
+
+</tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="scripts/etudiant.js"></script>
+</body>
+</html>

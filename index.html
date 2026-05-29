@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portail Admin - Karibu Tech École</title>
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+    <aside class="sidebar">
+        <div class="logo-section">
+            <span class="logo-icon">⚡</span>
+            <h2>Scolapay</h2>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active">🏠 Tableau de board</a>
+            <a href="/etudiant.html" class="nav-item">👥 Gestion des Élèves</a>
+            <a href="/facture.html" class="nav-item">📄 Factures & Paiements</a>
+            <a href="/configuration.html" class="nav-item">⚙️ Configuration LND</a>
+        </nav>
+        <div class="sidebar-footer">
+            <p>Connecté au réseau Regtest</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="main-header">
+            <div>
+                <h1>Tableau de bord Principal</h1>
+                <p class="subtitle">Bienvenue sur l'administration financière de notre école</p>
+            </div>
+            <div class="user-profile">
+                <span class="user-avatar">👤</span>
+                <span class="user-name">Administrateur</span>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon-box blue-bg">👥</div>
+                <div class="stat-info">
+                    <h3>Total Étudiants</h3>
+                    <p class="stat-value">1,240</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon-box orange-bg">⚡</div>
+                <div class="stat-info">
+                    <h3>Frais Encaissés</h3>
+                    <p class="stat-value font-mono">4,850,000 <span class="unit">sats</span></p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon-box yellow-bg">⏳</div>
+                <div class="stat-info">
+                    <h3>Factures en Attente</h3>
+                    <p class="stat-value">18</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-actions-section">
+            <h2>Actions Rapides</h2>
+            <div class="actions-grid">
+                <a href="/etudiant.html" class="action-card">
+                    <h3>Rechercher un Élève</h3>
+                    <p>Consulter le dossier d'un élève ou voir ses classes.</p>
+                    <span class="action-link">Y aller ➔</span>
+                </a>
+                <a href="/facture.html" class="action-card">
+                    <h3>Créer une Facture Scolaire</h3>
+                    <p>Générer un QR Code Lightning stéganographique pour un minerval.</p>
+                    <span class="action-link">Créer ➔</span>
+                </a>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="scripts/index.js"></script>
+</body>
+</html>
